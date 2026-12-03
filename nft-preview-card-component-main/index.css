@@ -1,0 +1,183 @@
+@import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Outfit:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Sora:wght@100..800&display=swap');
+
+:root {
+    /* Family: [Outfit](https://fonts.google.com/specimen/Outfit); Weights: 300, 400, 600 */
+
+    --Blue-500: hsl(215, 51%, 70%);
+    --Cyan-400: hsl(178, 100%, 50%);
+
+    /* (main BG) */
+    --Blue-950: hsl(217, 54%, 11%);
+
+
+    /* (card BG) */
+    --Blue-900: hsl(216, 50%, 16%);
+
+    /* (line) */
+    --Blue-800: hsl(215, 32%, 27%);
+
+    --White: hsl(0, 0%, 100%);
+
+    /* (paragraph) */
+    --Font-size: 18px
+}
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    box-sizing: border-box;
+    line-height: 1.5;
+    font-family: "Outfit", sans-serif;
+    font-style: normal;
+    background-color: var(--Blue-950);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100dvh;
+    width: 100%;
+}
+
+.card {
+    background-color: var(--Blue-900);
+    border-radius: 16px;
+    padding: 25px;
+    width: 300px;
+}
+
+.card-img {
+    position: relative;
+    text-align: center;
+    height: 300px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.image {
+    height: 100%;
+    width: 100%;
+    display: block;
+}
+
+.card-img::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: hsla(178, 100%, 50%, 0.5);
+    background-image: url("./images/icon-view.svg");
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.card-img:hover::after {
+    opacity: 1;
+}
+
+.card-head {
+    color: var(--White);
+    font-size: 24px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.card-head:hover {
+    color: var(--Cyan-400);
+}
+
+.content {
+    color: var(--Blue-500);
+    font-size: var(--Font-size);
+    margin-bottom: 10px;
+}
+
+.validity {
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.eth {
+    color: var(--Cyan-400);
+}
+
+.time {
+    color: var(--Blue-500);
+}
+
+hr {
+    border: none;
+    height: 1px;
+    background-color: var(--Blue-800);
+    margin-bottom: 15px;
+}
+
+.avatar {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 15px;
+}
+
+.avatar-img {
+    height: 30px;
+    border: 1px solid white;
+    border-radius: 50%;
+}
+
+.author {
+    color: var(--Blue-500);
+}
+
+.author b {
+    color: var(--White);
+    font-weight: 400;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.author b:hover {
+    color: var(--Cyan-400);
+}
+
+@media(max-width:425px) {
+    .card {
+        width: 230px;
+        padding: 18px;
+    }
+
+    .card-img {
+        height: 230px;
+    }
+
+    .card-head {
+        font-size: 20px;
+        margin-bottom: 8px;
+    }
+
+    .content {
+        font-size: 14px;
+        margin-bottom: 8px;
+    }
+
+    .validity {
+        margin-bottom: 10px;
+    }
+
+    .eth,
+    .time,
+    .author {
+        font-size: 14px;
+    }
+
+    .avatar-img {
+        height: 25px;
+    }
+}
